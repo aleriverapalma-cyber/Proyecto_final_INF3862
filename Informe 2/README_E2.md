@@ -10,4 +10,4 @@ Descargar desde Canvas mediciones.zip, dispositivos.csv, comidas.csv, sesiones.j
 - E2_Alejandra_Rivera.ipynb
 - decisiones.md
 
-Agregar enlace de Colab con permiso de lectura. No publicar datos originales. Dependencias: pandas, numpy, duckdb, pyarrow. Entorno uv pendiente de fijar y verificar.
+https://colab.research.google.com/drive/1iB0XSeKkD8uTvtaj10wq1Vra-KkBduxd?usp=sharing
