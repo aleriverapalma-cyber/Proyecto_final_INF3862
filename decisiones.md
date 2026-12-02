@@ -1,7 +1,6 @@
 # Registro de decisiones — E2
 
-Fecha: 2026-12-02.
-Entrega: E2.
+Fecha: 2026-12-02. Entrega: E2.
 
 | Decisión | Alternativa y motivo |
 |---|---|
