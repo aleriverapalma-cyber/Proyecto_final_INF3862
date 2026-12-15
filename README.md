@@ -13,7 +13,7 @@ Dashboard descriptivo por usuario y día de pasos, calorías reportadas por el w
 ## Datos y ejecución en Colab
 Obtener desde Canvas `mediciones.zip`, `dispositivos.csv`, `comidas.csv`, `sesiones.jsonl` y `recipes.parquet`. Guardar en `MyDrive/wearable_E2`. No se necesita `reviews.parquet`. Abrir el notebook E3, autorizar Drive y ejecutar todas las celdas. La muestra corresponde al 17–23 de diciembre de 2007, fecha local. Se genera `E3_resultados.zip`. Si no se descarga automáticamente, descargar desde el panel Archivos de Colab.
 
-Enlace al notebook desde GitHub: [Abrir en Colab](https://colab.research.google.com/github/aleriverapalma-cyber/Proyecto_final_INF3862/blob/main/E3_Alejandra_Rivera.ipynb) (funcionará tras publicar el archivo en main; comprobar acceso).
+https://colab.research.google.com/drive/1kXj3-GeO6fvfTVNSFeqqlJIxh4--wINx?usp=sharing
 
 ## Entorno alternativo con uv
 El script `E3_pipeline.py` adapta únicamente la entrada/salida de Colab para ejecución local. Requiere Python 3.11 o 3.12. Colocar los cinco archivos en `datos/` y ejecutar:
