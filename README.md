@@ -24,7 +24,7 @@ uv sync --locked
 uv run --locked python E3_pipeline.py
 ```
 
-El lock de E2 debe actualizarse porque E3 incorpora matplotlib. La ejecución de Colab está disponible; la adaptación local y el entorno bloqueado E3 aún no han sido probados de extremo a extremo. El benchmark depende del entorno.
+El archivo uv.lock fue actualizado para incorporar las dependencias de la E3, incluyendo matplotlib. La ejecución en Google Colab fue completada satisfactoriamente. La ejecución local con el entorno uv actualizado aún no ha sido validada.
 
 ## Resultados y privacidad
 El notebook registra controles de calidad, consultas, benchmark, escalabilidad, indicadores y hashes de las fuentes. Se conservan los datos originales fuera del repositorio. No publicar el ZIP completo ni salidas individuales con identificadores. La arquitectura cloud es una propuesta, no un despliegue implementado.
