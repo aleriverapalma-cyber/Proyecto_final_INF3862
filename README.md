@@ -1,74 +1,30 @@
-# Proyecto final INF3862
-## Plataformas Big Data para Data Science
+# INF3862 — Plataforma de datos para recetas y wearables
+Alejandra Rivera Palma · Magíster en Estadística · Pontificia Universidad Católica de Chile
 
-Pontificia Universidad Católica de Chile
-Magíster en Estadística
-Estudiante: Alejandra Rivera Palma
+## Objetivo
+Dashboard descriptivo por usuario y día de pasos, calorías reportadas por el wearable, comidas registradas y sesiones. No estima el balance energético ni la ingesta total.
 
-## Caso de uso
+## Entregas
+- E1: `Informe_E1_Alejandra_Rivera.pdf` (diseño).
+- E2: `Informe_E2_Alejandra_Rivera.pdf`, `E2_Alejandra_Rivera.ipynb` (pipeline inicial).
+- E3: `Informe_E3_Alejandra_Rivera.pdf`, `E3_Alejandra_Rivera.ipynb` (pipeline corregido y arquitectura final).
+- `decisiones.md`: evolución de las decisiones.
 
-Integración de datos de recetas de Food.com y
-mediciones de dispositivos wearables para el
-análisis descriptivo de la actividad física y
-las calorías asociadas a las comidas registradas.
+## Datos y ejecución en Colab
+Obtener desde Canvas `mediciones.zip`, `dispositivos.csv`, `comidas.csv`, `sesiones.jsonl` y `recipes.parquet`. Guardar en `MyDrive/wearable_E2`. No se necesita `reviews.parquet`. Abrir el notebook E3, autorizar Drive y ejecutar todas las celdas. La muestra corresponde al 17–23 de diciembre de 2007, fecha local. Se genera `E3_resultados.zip`. Si no se descarga automáticamente, descargar desde el panel Archivos de Colab.
 
-## Entrega 1
+Enlace al notebook desde GitHub: [Abrir en Colab](https://colab.research.google.com/github/aleriverapalma-cyber/Proyecto_final_INF3862/blob/main/E3_Alejandra_Rivera.ipynb) (funcionará tras publicar el archivo en main; comprobar acceso).
 
-Diseño de la arquitectura de datos y definición
-del caso de uso.
+## Entorno alternativo con uv
+El script `E3_pipeline.py` adapta únicamente la entrada/salida de Colab para ejecución local. Requiere Python 3.11 o 3.12. Colocar los cinco archivos en `datos/` y ejecutar:
 
-- Informe_E1_Alejandra_Rivera.pdf
+```bash
+uv lock
+uv sync --locked
+uv run --locked python E3_pipeline.py
+```
 
-## Entrega 2
+El lock de E2 debe actualizarse porque E3 incorpora matplotlib. La ejecución de Colab está disponible; la adaptación local y el entorno bloqueado E3 aún no han sido probados de extremo a extremo. El benchmark depende del entorno.
 
-Implementación de un pipeline ETL con capas
-Bronze, Silver y Gold, reglas de calidad,
-consultas analíticas, comparación de formatos
-y análisis de escalabilidad.
-
-- Informe_E2_Alejandra_Rivera.pdf
-- E2_Alejandra_Rivera.ipynb
-- decisiones.md
-- pyproject.toml
-- uv.lock
-
-## Instrucciones de ejecución en Google Colab
-
-1. Descargar los datos originales desde Canvas.
-2. Crear la carpeta wearable_E2 en Google Drive.
-3. Incorporar los siguientes archivos:
-   - mediciones.zip
-   - dispositivos.csv
-   - comidas.csv
-   - sesiones.jsonl
-   - recipes.parquet
-4. Abrir E2_Alejandra_Rivera.ipynb en Google Colab.
-5. Ejecutar todas las celdas y autorizar el
-   acceso a Google Drive.
-6. Descargar el archivo E2_resultados.zip.
-
-## Entorno de Python
-
-El proyecto incluye pyproject.toml y uv.lock
-para gestionar las dependencias mediante uv.
-
-Para preparar el entorno local:
-
-    uv sync
-
-Para comprobar las dependencias:
-
-    uv run python -c "import pandas, numpy, duckdb, pyarrow"
-
-El notebook fue diseñado y ejecutado en
-Google Colab. Su ejecución local requiere
-adaptar las rutas y las funciones de Colab.
-
-## Enlace de Google Colab
-
-Pendiente de incorporar.
-
-## Datos
-
-Los datos originales se encuentran disponibles
-en Canvas y no se incluyen en este repositorio.
+## Resultados y privacidad
+El notebook registra controles de calidad, consultas, benchmark, escalabilidad, indicadores y hashes de las fuentes. Se conservan los datos originales fuera del repositorio. No publicar el ZIP completo ni salidas individuales con identificadores. La arquitectura cloud es una propuesta, no un despliegue implementado.
